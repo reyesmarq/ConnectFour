@@ -1,0 +1,15 @@
+.game { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+.status { font-size: 1.25rem; font-weight: 600; }
+.board { display: inline-block; background: #1d4ed8; padding: .5rem; border-radius: .75rem; }
+.drop-row, .row-cells { display: flex; }
+.drop { width: 3.5rem; margin: 0 .2rem .4rem; background: #fff; border: 2px solid #fff; border-radius: .4rem; cursor: pointer; }
+.drop:disabled { opacity: .4; cursor: not-allowed; }
+.drop:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.cell { width: 3.5rem; height: 3.5rem; margin: .2rem; border-radius: 50%; background: #f1f5f9; }
+.cell.red, .dot.red { background: #dc2626; }
+.cell.yellow, .dot.yellow { background: #facc15; }
+.cell.win { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #111; }
+.reset { margin-top: 1rem; padding: .5rem 1rem; }
+.history { min-width: 12rem; }
+.history ol { padding-left: 2rem; max-height: 24rem; overflow-y: auto; }
+.dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; }

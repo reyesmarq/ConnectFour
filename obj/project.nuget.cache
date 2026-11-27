@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "5fbfKbhs/js=",
+  "success": true,
+  "projectFilePath": "/Users/maureyes/Repos/misc/byu/dotnet-software-development/ConnectFour/ConnectFour.csproj",
+  "expectedPackageFiles": [
+    "/Users/maureyes/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.14/microsoft.aspnetcore.app.internal.assets.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}

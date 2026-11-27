@@ -1,0 +1,68 @@
+@page "/"
+@using ConnectFour.Models
+
+<PageTitle>Connect Four</PageTitle>
+
+<h1>Connect Four</h1>
+
+<div class="game">
+    <div>
+        <p class="status" role="status" aria-live="polite">@StatusText</p>
+
+        <div class="board" role="grid" aria-label="Connect Four board">
+            <div class="drop-row" role="row">
+                @for (int c = 0; c < GameBoard.Columns; c++)
+                {
+                    int col = c;
+                    <button class="drop" disabled="@(!board.CanPlay(col))"
+                            aria-label="Drop piece in column @(col + 1)"
+                            @onclick="() => Play(col)">▼</button>
+                }
+            </div>
+            @for (int r = 0; r < GameBoard.Rows; r++)
+            {
+                <div class="row-cells" role="row">
+                    @for (int c = 0; c < GameBoard.Columns; c++)
+                    {
+                        var color = board[r, c];
+                        var win = board.WinningCells.Contains((r, c)) ? "win" : "";
+                        <div class="cell @color.ToString().ToLower() @win" role="gridcell"
+                             aria-label="Row @(r + 1), column @(c + 1): @color"></div>
+                    }
+                </div>
+            }
+        </div>
+
+        <button class="reset" @onclick="board.Reset">New game</button>
+    </div>
+
+    <aside class="history" aria-label="Move history">
+        <h2>Moves</h2>
+        @if (board.Moves.Count == 0)
+        {
+            <p>No moves yet.</p>
+        }
+        else
+        {
+            <ol reversed>
+                @foreach (var m in board.Moves.Reverse())
+                {
+                    <li value="@m.Number"><span class="dot @m.Player.ToString().ToLower()"></span> @m.Player → column @(m.Column + 1)</li>
+                }
+            </ol>
+        }
+    </aside>
+</div>
+
+@code {
+    private readonly GameBoard board = new();
+
+    private void Play(int col) => board.Drop(col);
+
+    private string StatusText => board.Status switch
+    {
+        GameStatus.Won => $"{board.Winner} wins!",
+        GameStatus.Draw => "It's a draw.",
+        _ => $"{board.CurrentPlayer}'s turn"
+    };
+}
